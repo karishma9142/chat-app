@@ -22,7 +22,7 @@ const LeftSidebar = () => {
                     <div key={index} className="friends">
                         <img src={assets.profile_img} alt="" />
                         <div>
-                            <p>Karishma Rawat</p>
+                            <p>Banty Rawat</p>
                             <span>Hello, how are you?</span>
                         </div>
                     </div>
