@@ -9,9 +9,36 @@ const ChatBox = () => {
                 <p>Banty Rawat <img className="dot" src={assets.green_dot} alt="" /></p>
                 <img src={assets.help_icon} alt="" className="help"/>
             </div>
+            <div className="chat-msg">
+                <div className="s-msg">
+                    <p className="msg">hello everyone</p>
+                    <div>
+                        <img src={assets.profile_img} alt="" />
+                        <p>10:30 PM</p>
+                    </div>
+                </div>
+                <div className="s-msg">
+                    <img className="msg-img" src={assets.pic1} alt="" />
+                    <div>
+                        <img src={assets.profile_img} alt="" />
+                        <p>10:30 PM</p>
+                    </div>
+                </div>
+                <div className="r-msg">
+                    <p className="msg">hello everyone</p>
+                    <div>
+                        <img src={assets.profile_img} alt="" />
+                        <p>10:30 PM</p>
+                    </div>
+                </div>
+            </div>
             <div className="chat-input">
                 <input type="text" placeholder="send a massage" name="" id="" />
                 <input type="file" name="" id="image" accept="image.png , image/jpeg" hidden/>
+                <label htmlFor="image">
+                    <img src={assets.gallery_icon} alt="" />
+                </label>
+                <img src={assets.send_button} alt="" />
             </div>
         </div>
     )
