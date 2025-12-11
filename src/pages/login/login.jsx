@@ -1,16 +1,29 @@
 import React, { useState } from "react";
 import './login.css'
 import assets from '../../assets/assets'
+import { login, signup } from "../../config/firebase";
 const Login = () => {
     const [currentState , setcurrentState] = useState("Sign up");
+    const [username , setUsername] = useState("");
+    const [email , setEmail] = useState("");
+    const [password , setPassword] = useState("");
+    const onsubmitHandler = () => {
+        event.preventDefault();
+        if(currentState === "Sign up"){
+            signup(username,email,password)
+        }
+        else{
+            login(email,password)
+        }
+    }
     return (
         <div className="login">
             <img src={assets.logo_big} alt="" className="logo" />
-            <form className="login-form">
+            <form onSubmit={onsubmitHandler} className="login-form">
                 <h2>{currentState}</h2>
-                {currentState === "Sign up" ? <input type="text" placeholder="username" className="form-input" required /> : null}
-                <input type="text" placeholder="email address" className="form-input" />
-                <input type="text" placeholder="password" className="form-input" />
+                {currentState === "Sign up" ? <input onChange={(e)=>setUsername(e.target.value)} value={username} type="text" placeholder="username" className="form-input" required /> : null}
+                <input onChange={(e) => setEmail(e.target.value)} value={email} type="text" placeholder="email address" className="form-input" />
+                <input onChange={(e) => setPassword(e.target.value)} value={password} type="text" placeholder="password" className="form-input" />
                 <button type="submit">{currentState === "Sign up" ? "Create account" : "Login now"}</button>
                 <div className="login-term">
                     <input type="checkbox" />
